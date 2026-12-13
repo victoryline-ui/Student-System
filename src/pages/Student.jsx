@@ -1,5 +1,6 @@
 import React from 'react'
 import { useEffect, useState } from 'react'
+import StudentDetails from '../StudentDetails'
 
 const Student = () => {
     const [students, setStudents] = useState([])
@@ -26,16 +27,17 @@ const Student = () => {
                 <input
                     type="text" placeholder='Search Student' value={search} onChange={(e) => setSeacrh(e.target.value)} />
 
-                <div className=' border border-gray-300'>
+                <div className=' border border-slate-200 p-5'>
                     <ul >
                         {filtered.length === 0 ? (
                             <p>No Student Found</p>
-                        ) : 
-                                filtered.map((user) => (
+                        ) :
+                            filtered.map((user) => (
 
-                                    <li className=' border border-gray-200 p-3 px-15' key={user.id}>{user.name}</li>
-                                ))
-                            
+                                <StudentDetails className=' border border-gray-200 p-3 px-15 text-slate-900' user={user} key={user.id} />
+
+                            ))
+
                         }
                     </ul>
                 </div>
