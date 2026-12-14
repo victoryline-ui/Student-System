@@ -1,7 +1,7 @@
 import React from 'react'
 import { useEffect, useState } from 'react'
 import StudentDetails from '../StudentDetails'
-
+import AddStudent from '../AddStudent'
 const Student = () => {
     const [students, setStudents] = useState([])
     const [search, setSeacrh] = useState("")
@@ -18,14 +18,26 @@ const Student = () => {
 
     const filtered = students.filter((user) => user.name.toLowerCase().includes(search.toLowerCase()))
 
+    const dlt = async (selectId) => {
+        const res = await fetch(`https://jsonplaceholder.typicode.com/users/${selectId}`, {
+            method: "DELETE",
+        })
+        setStudents(students.filter((item) => item.id !== selectId))
 
+    }
 
     return (
         <>
+            <h1 className='text-4xl font-serif text-center  py-3'>Student Management</h1>
 
-            <div className='flex flex-col items-center justify-center min-h-screen gap-4'>
+            <div>
+
+                <AddStudent setStudents={setStudents} students={students} />
+
+            </div>
+            <div className='flex flex-col items-center justify-center min-h-screen gap-4 '>
                 <input
-                    type="text" placeholder='Search Student' value={search} onChange={(e) => setSeacrh(e.target.value)} />
+                    type="text" placeholder='Search Student' value={search} onChange={(e) => setSeacrh(e.target.value)} className='border border-gray-200 p-2 rounded-2xl ' />
 
                 <div className=' border border-slate-200 p-5'>
                     <ul >
@@ -34,7 +46,7 @@ const Student = () => {
                         ) :
                             filtered.map((user) => (
 
-                                <StudentDetails className=' border border-gray-200 p-3 px-15 text-slate-900' user={user} key={user.id} />
+                                <StudentDetails className=' border border-gray-200 p-3 px-15 text-slate-900 ' dlt={dlt} user={user} key={user.id} />
 
                             ))
 
