@@ -31,7 +31,7 @@ const AddStudent = ({ students, setStudents }) => {
                 <input type="text" placeholder='FullName' value={addName} onChange={(e) => setAddName(e.target.value)} />
                 <input type="text" placeholder='Email' value={addEmail} onChange={(e) => setAddEmail(e.target.value)} />
                 <input type="number" placeholder='PhoneNumber' value={addPhone} onChange={(e) => setAddPhone(e.target.value)} />
-                <button type='Submit' className='bg-blue-500 hover:bg-blue-600 text-white '>Submit</button>
+                <button type='Submit' className='bg-blue-500  hover:text-black hover:bg-blue-600 text-white '>Submit</button>
             </form>
         </div>
     )
