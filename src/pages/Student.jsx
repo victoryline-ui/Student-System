@@ -39,7 +39,7 @@ const Student = () => {
                 <input
                     type="text" placeholder='Search Student' value={search} onChange={(e) => setSeacrh(e.target.value)} className='border border-gray-200 p-2 rounded-2xl ' />
 
-                <div className=' border border-slate-200 p-5'>
+                <div className=' border border-slate-200 p-5  bg-white w-90'>
                     <ul >
                         {filtered.length === 0 ? (
                             <p>No Student Found</p>

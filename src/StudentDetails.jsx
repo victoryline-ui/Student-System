@@ -8,7 +8,7 @@ const StudentDetails = ({ user, dlt }) => {
 
     return (
         <div>
-            <Link to={`/student/${user.id}`} className="flex flex-1 flex-col gap-1">
+            <Link to={`/student/${user.id}`} className="flex flex-1 flex-col gap-1 ">
                 <span className="font-bold text-slate-900">{user.name}</span>
                 <span className="text-sm text-slate-500">Email: {user.email}</span>
                 <span className="text-xs text-slate-500">Phone: {user.phone}</span>

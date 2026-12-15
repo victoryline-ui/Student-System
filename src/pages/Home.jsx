@@ -1,9 +1,33 @@
 import React from 'react'
+import { useState } from 'react'
+import AddForm from '../AddForm'
+
 
 const Home = () => {
+    const [data, setData] = useState([])
+    const [addTitle, setAddTitle] = useState("")
+    const [addMessage, setAddmessage] = useState("")
+
+    const addAnnouncement = (e) => {
+        e.preventDefault()
+        if (!addTitle.trim() || !addMessage.trim()) return;
+
+        const addObject = {
+            id: Date.now(),
+            title: addTitle,
+            message: addMessage
+        }
+
+        setData([...data, addObject])
+
+        setAddTitle("")
+        setAddmessage("")
+    }
+
     return (
         <>
             <h1 className='font-bold font-serif text-4xl m-2'>Hellow Admin!!</h1>
+            <AddForm data={data} setData={setData} addTitle={addTitle} setAddTitle={setAddTitle} setAddmessage={setAddmessage} addMessage={addMessage} addAnnouncement={addAnnouncement} />
 
             <div className='flex flex-row gap-3 justify-center m-2 '>
                 <div className='border border-slate-200 rounded-2x1 p-3 rounded-2xl bg-white'>
@@ -29,10 +53,23 @@ const Home = () => {
 
                     <h3 className='text-center font-serif text-2xl font-bold  '>School Announcements & Calendar</h3>
 
+
                     <div className='flex flex-col border border-slate-200  '>
+                        {data.map((item) => (
+                            <div key={item.id} className='flex flex-col border border-slate-200 p-2 '>
+                                <span className='font-medium'>{item.title}</span>
+                                <span>{item.message}</span>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className='flex flex-col border border-slate-200 p-2'>
                         <span className='font-medium'>Midterm Examination Period</span>
                         <span>Be Ready for you'r midterm exam!</span>
                     </div>
+
+
+
 
                 </div>
 

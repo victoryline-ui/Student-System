@@ -26,7 +26,7 @@ const StudentDetail = () => {
 
     return (
         <div className='flex justify-center items-center min-h-screen flex-col'>
-            <div className='border-slate-200 text-slate-900  border gap-2 p-3 '>
+            <div className='border-slate-200 text-slate-900  border gap-2 p-3  bg-white'>
                 <h1 className="font-bold text-slate-900">{students.name}</h1>
                 <h1 className="text-sm text-slate-800">{students.email}</h1>
                 <h1 className="text-sm text-slate-800">{students.phone}</h1>
