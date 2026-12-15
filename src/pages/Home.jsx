@@ -26,8 +26,10 @@ const Home = () => {
 
     return (
         <>
-            <h1 className='font-bold font-serif text-4xl m-2'>Hellow Admin!!</h1>
-            <AddForm data={data} setData={setData} addTitle={addTitle} setAddTitle={setAddTitle} setAddmessage={setAddmessage} addMessage={addMessage} addAnnouncement={addAnnouncement} />
+            <span className='font-bold font-serif text-4xl m-2'>Hellow Admin!!</span>
+            <div className='flex  justify-center '>
+                <AddForm data={data} setData={setData} addTitle={addTitle} setAddTitle={setAddTitle} setAddmessage={setAddmessage} addMessage={addMessage} addAnnouncement={addAnnouncement} />
+            </div>
 
             <div className='flex flex-row gap-3 justify-center m-2 '>
                 <div className='border border-slate-200 rounded-2x1 p-3 rounded-2xl bg-white'>
