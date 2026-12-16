@@ -2,9 +2,11 @@ import React from 'react'
 import { useEffect, useState } from 'react'
 import StudentDetails from '../StudentDetails'
 import AddStudent from '../AddStudent'
+
 const Student = () => {
     const [students, setStudents] = useState([])
     const [search, setSeacrh] = useState("")
+
 
     useEffect(() => {
         const studentInfo = async () => {
@@ -26,6 +28,21 @@ const Student = () => {
 
     }
 
+    const handleEdit = async (id, newPhone) => {
+        const res = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phone: newPhone })
+        })
+
+        setStudents(students.map((item) => item.id === id ? { ...item, phone: newPhone } : item))
+
+    }
+
+
+
+
+
     return (
         <>
             <h1 className='text-4xl font-serif text-center  py-3'>Student Management</h1>
@@ -46,7 +63,7 @@ const Student = () => {
                         ) :
                             filtered.map((user) => (
 
-                                <StudentDetails className=' border border-gray-200 p-3 px-15 text-slate-900 ' dlt={dlt} user={user} key={user.id} />
+                                <StudentDetails className=' border border-gray-200 p-3 px-15 text-slate-900 ' dlt={dlt} user={user} key={user.id} handleEdit={handleEdit} />
 
                             ))
 

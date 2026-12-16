@@ -1,7 +1,7 @@
 import React from 'react'
 import { useState } from 'react'
 import AddForm from '../AddForm'
-
+import StudentDetails from '../StudentDetails'
 
 const Home = () => {
     const [data, setData] = useState([])
@@ -23,6 +23,8 @@ const Home = () => {
         setAddTitle("")
         setAddmessage("")
     }
+
+    
 
     return (
         <>
