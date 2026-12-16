@@ -8,11 +8,10 @@ const StudentDetails = ({ user, dlt, handleEdit }) => {
     const [edit, setEdit] = useState(user.phone);
     const [editName, setEditName] = useState(user.name);
     const handleSave = () => {
-        if (!editTitle.trim()) return
+        if (!edit.trim() || !editName.trim()) return
         handleEdit(user.id, edit)
         handleEdit(user.id, editName)
         setIsEditing(false)
-
     }
 
     const handleCancel = () => {
@@ -28,11 +27,11 @@ const StudentDetails = ({ user, dlt, handleEdit }) => {
         <div>
 
             {isEditing ? (
-                <div>
-                    <input type="text" placeholder='Phone' value={edit} onChange={(e) => setEdit(e.target.value)} />
-                    <input type="text" placeholder='Name' value={editName} onChange={(e) => setEditName(e.target.value)} />
-                    <button onClick={handleSave}>Save</button>
-                    <button onClick={handleCancel}>Cancel</button>
+                <div className='flex flex-col  justify-between items-center border border-slate-200 gap-1 p-1'>
+                    <input className='rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white' type="text" placeholder='Phone' value={edit} onChange={(e) => setEdit(e.target.value)} />
+                    <input className='rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white' type="text" placeholder='Name' value={editName} onChange={(e) => setEditName(e.target.value)} />
+                    <button onClick={handleSave} className='bg-green-600 hover:bg-green-400 hover:text-black text-white px-2 rounded-2xl' >Save</button>
+                    <button onClick={handleCancel} className='bg-red-500 hover:bg-red-600 hover:text-black text-white px-2 rounded-2xl'>Cancel</button>
                 </div>
             ) : (
                 <>
@@ -41,8 +40,8 @@ const StudentDetails = ({ user, dlt, handleEdit }) => {
                         <span className="text-sm text-slate-500">Email: {user.email}</span>
                         <span className="text-xs text-slate-500">Phone: {user.phone}</span>
                     </Link>
-                    <button onClick={() => dlt(user.id)} className='bg-blue-500 hover:bg-blue-600  hover:text-black text-white px-2' >delete</button>
-                    <button onClick={() => setIsEditing(true)}>Edit</button>
+                    <button onClick={() => dlt(user.id)} className='bg-blue-500 hover:bg-blue-600  hover:text-black text-white px-2 m-1 rounded-2xl' >delete</button>
+                    <button onClick={() => setIsEditing(true)} className='bg-green-600 hover:bg-green-400 hover:text-black text-white px-2 rounded-2xl'>Edit</button>
                 </>
             )}
         </div>

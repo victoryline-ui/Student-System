@@ -28,11 +28,11 @@ const Student = () => {
 
     }
 
-    const handleEdit = async (id, newPhone) => {
+    const handleEdit = async (id, newPhone, newName) => {
         const res = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ phone: newPhone })
+            body: JSON.stringify({ phone: newPhone, name: newName })
         })
 
         setStudents(students.map((item) => item.id === id ? { ...item, phone: newPhone } : item))
