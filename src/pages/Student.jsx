@@ -3,20 +3,13 @@ import { useEffect, useState } from 'react'
 import StudentDetails from '../StudentDetails'
 import AddStudent from '../AddStudent'
 
-const Student = () => {
-    const [students, setStudents] = useState([])
+
+const Student = ({ students, setStudents }) => {
+
     const [search, setSeacrh] = useState("")
 
 
-    useEffect(() => {
-        const studentInfo = async () => {
-            const res = await fetch("https://jsonplaceholder.typicode.com/users")
-            const data = await res.json();
 
-            setStudents(data)
-        }
-        studentInfo();
-    }, [])
 
     const filtered = students.filter((user) => user.name.toLowerCase().includes(search.toLowerCase()))
 
@@ -35,22 +28,16 @@ const Student = () => {
             body: JSON.stringify({ phone: newPhone, name: newName })
         })
 
-        setStudents(students.map((item) => item.id === id ? { ...item, phone: newPhone } : item))
+        setStudents(students.map((item) => item.id === id ? { ...item, phone: newPhone, name: newName } : item))
 
     }
-
-
-
-
 
     return (
         <>
             <h1 className='text-4xl font-serif text-center  py-3'>Student Management</h1>
 
             <div>
-
-                <AddStudent setStudents={setStudents} students={students} />
-
+                <AddStudent setStudents={setStudents} students={students}  />
             </div>
             <div className='flex flex-col items-center justify-center min-h-screen gap-4 '>
                 <input
